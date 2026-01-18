@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Landing Page E-Book</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f7f7f7;
+      color: #333;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+      background: #ffffff;
+    }
+    h1, h2, h3 {
+      color: #111;
+    }
+    .hero {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #ffffff;
+    }
+    .hero h1 {
+      font-size: 2.2em;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 1.1em;
+      margin-bottom: 25px;
+    }
+    .cta-button {
+      display: inline-block;
+      padding: 15px 30px;
+      background: #22c55e;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+    .section {
+      padding: 30px 20px;
+    }
+    .section ul {
+      padding-left: 20px;
+    }
+    .benefits li {
+      margin-bottom: 10px;
+    }
+    .price-box {
+      background: #f1f5f9;
+      padding: 25px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .price {
+      font-size: 2em;
+      color: #16a34a;
+      font-weight: bold;
+    }
+    .old-price {
+      text-decoration: line-through;
+      color: #999;
+    }
+    .testimonial {
+      background: #fafafa;
+      padding: 20px;
+      border-left: 5px solid #6366f1;
+      margin-bottom: 15px;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <h1>Cara Praktis Menghasilkan Uang dari Internet</h1>
+    <p>Panduan e-book sederhana dan praktis untuk pemula yang ingin mulai penghasilan online hari ini.</p>
+    <a href="#order" class="cta-button">Download E-Book Sekarang</a>
+  </div>
+
+  <div class="container">
+
+    <div class="section">
+      <h2>Masalah yang Sering Dialami</h2>
+      <ul>
+        <li>Ingin penghasilan tambahan tapi bingung mulai dari mana</li>
+        <li>Sudah coba cari uang online tapi belum berhasil</li>
+        <li>Takut penipuan dan buang waktu</li>
+        <li>Kurang panduan yang jelas dan terarah</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>Solusi dari E-Book Ini</h2>
+      <p>E-book ini membantu Anda memahami cara menghasilkan uang dari internet dengan langkah yang jelas, mudah, dan bisa langsung dipraktikkan.</p>
+    </div>
+
+    <div class="section">
+      <h2>Apa yang Akan Anda Dapatkan</h2>
+      <ul class="benefits">
+        <li>Mindset membangun penghasilan online</li>
+        <li>Cara memulai dari nol</li>
+        <li>Strategi yang cocok untuk pemula</li>
+        <li>Kesalahan umum yang harus dihindari</li>
+        <li>Tips agar konsisten dan berkembang</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>Testimoni</h2>
+      <div class="testimonial">"Penjelasannya sederhana dan mudah dipahami. Cocok untuk pemula." — Andi</div>
+      <div class="testimonial">"E-book ini membuka wawasan saya tentang peluang online." — Rina</div>
+    </div>
+
+    <div class="section" id="order">
+      <h2>Harga Spesial</h2>
+      <div class="price-box">
+        <p class="old-price">Harga Normal: Rp149.000</p>
+        <p class="price">Rp49.000</p>
+        <p>Akses selamanya + bonus materi</p>
+        <a href="https://wa.me/62XXXXXXXXXX" class="cta-button">Pesan via WhatsApp</a>
+        <br/><br/>
+        <a href="#qris" class="cta-button" style="background:#0ea5e9;">Bayar via QRIS</a>
+      </div>
+    </div>
+
+    <div class="section" id="qris">
+      <h2>Pembayaran Otomatis (QRIS)</h2>
+      <p>Pembayaran menggunakan <strong>QRIS nominal otomatis</strong>. Setelah pembayaran berhasil, e-book akan <strong>langsung dikirim otomatis</strong>.</p>
+
+      <div class="price-box">
+        <button id="pay-button" class="cta-button" style="background:#0ea5e9;">Bayar Sekarang via QRIS</button>
+        <p style="font-size:0.9em;margin-top:15px;">Mendukung GoPay, OVO, DANA, ShopeePay, Mobile Banking</p>
+      </div>
+    </div>
+
+    <!-- MIDTRANS SNAP -->
+    <script src="https://app.midtrans.com/snap/snap.js" data-client-key="ISI_CLIENT_KEY_MIDTRANS"></script>
+    <script>
+      document.getElementById('pay-button').onclick = function () {
+        fetch('create-transaction.php')
+          .then(response => response.text())
+          .then(token => {
+            window.snap.pay(token, {
+              onSuccess: function(result){
+                alert('Pembayaran berhasil! E-book telah dikirim ke email Anda.');
+              },
+              onPending: function(result){
+                alert('Menunggu pembayaran.');
+              },
+              onError: function(result){
+                alert('Pembayaran gagal.');
+              }
+            });
+          });
+      };
+    </script>
+    </div>
+
+  </div>
+
+  <footer>
+    © 2026 • Landing Page E-Book
+  </footer>
+
+</body>
+</html>
